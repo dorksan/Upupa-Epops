@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  analyzer-points:
+    build: .
+    container_name: analyzer-points
+    ports:
+      - "8000:8000"
+    environment:
+      - CUDA_VISIBLE_DEVICES=
+      - USE_CUDA=0
+      - FORCE_CUDA=0
+    volumes:
+      - .:/app   # позволяет обновлять код без пересборки контейнера
+    restart: unless-stopped

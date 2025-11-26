@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактор лидарных карт</title>
+    <script>
+        (function () {
+            const theme = localStorage.getItem("theme");
+            const html = document.documentElement;
+
+            if (theme) {
+                html.setAttribute("data-theme", theme);
+
+                document.addEventListener("DOMContentLoaded", () => {
+                    const toggleSwitch = document.querySelector(
+                        '.theme-switch input[type="checkbox"]'
+                    );
+                    if (toggleSwitch) {
+                        toggleSwitch.checked = theme === "dark";
+                    }
+
+                });
+            }
+        })();
+    </script>
+
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <!-- Предзагрузка шрифтов -->
+    <link rel="preload" href="/fonts/Roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Roboto/Roboto-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Roboto/Roboto-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+    <link rel="preload" href="/fonts/Fact/Fact-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-BlackItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-NarrowMedium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-SemiExpandedMedium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+</head>
+<body>
+<header class="header nocopy">
+    <div class="header-content">
+        <div class="logo">
+            <img src="images/logo.jpg" alt="Logo" />
+        </div>
+        <div class="title">by Wallcreepers</div>
+    </div>
+
+    <div class="header-stripes">
+        <svg width="100%" height="150" viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" style="position:absolute; top:0; left:0; pointer-events:none; z-index: 0;">
+            <g stroke="white" stroke-width="3">
+                <line x1="510" y1="70" x2="320" y2="0" />
+                <line x1="550" y1="70" x2="360" y2="0" />
+                <line x1="590" y1="70" x2="400" y2="0" />
+            </g>
+            <g stroke="white" stroke-width="3">
+                <line x1="630" y1="0" x2="510" y2="70" />
+                <line x1="670" y1="0" x2="550" y2="70" />
+                <line x1="710" y1="0" x2="590" y2="70" />
+            </g>
+        </svg>
+    </div>
+</header>
+
+<div class="main-layout">
+
+    <div class="theme-switch-wrapper-start">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+                <img class="icon sun" src="images/light-mode.png" alt="Светлая тема" />
+                <img class="icon moon" src="images/dark-mode.png" alt="Темная тема" />
+            </div>
+        </label>
+    </div>
+
+    <div class="settings-container">
+        <button class="settings-btn" id="settings">
+            <img src="images/settings.png" alt="Настройки">
+        </button>
+    </div>
+
+<div id="main-container">
+    <div id="container-two-elem" class="container-two-elem">
+        <!-- Центральная панель сверху - справка -->
+        <div id="info" class="info">
+            <h2 class="title-start-page">Справка пользователя</h2>
+            <div class="scroll">
+                <p class="text">
+                    Добро пожаловать в систему распознавания динамических объектов.
+                    Здесь вы сможете загружать облака точек и выполнять их обработку в двух режимах: <b>ручном</b> или <b>автоматическом</b>.
+                </p>
+                <p class="text">
+                    <b>Порядок работы:</b>
+                    <ol>
+                        <li>Загрузите .pcd файл (перетащите его в дроп-зону или выберите через проводник).</li>
+                        <li>Выберите режим обработки:
+                            <ul>
+                                <li><b>Ручной</b> — настройка и редактирование объектов вручную.</li>
+                                <li><b>Автоматический</b> — дождитесь уведомлений о найденных объектах.</li>
+                            </ul>
+                        </li>
+                        <li>В автоматическом режиме после анализа откройте список найденных объектов (кнопка на панели инструментов).</li>
+                        <li>Подтвердите, подредактируйте или отмените каждый объект по отдельности, либо выполните массовое подтверждение/отмену для всех оставшихся.</li>
+                        <li>Проверьте визуализацию сцены и при необходимости используйте встроенные инструменты редактирования.</li>
+                        <li>Экспортируйте конечный результат.</li>
+                    </ol>
+                </p>
+
+                <!-- Фото-инструкции -->
+                <div class="photo-guide">
+                    <b>Фото-инструкции</b>
+                    <div class="thumbnails nocopy">
+                        <img id="choose" src="images/choose.png" alt="Шаг 1">
+                        <img id="curtain" src="images/curtain.gif" alt="Шаг 2">
+                        <img id="tools" src="images/tools.png" alt="Шаг 3">
+                        <img id="choose-manage" src="images/choose-manage.png" alt="Шаг 4">
+                        <img id="smart-selection" src="images/smart-selection.gif" alt="Шаг 5">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Центральная панель снизу - дроп-зона -->
+        <div id="drag-and-drop-zone" class="drop-zone">
+            <div class="drop-zone-text">Перетащите сюда .pcd файл или кликните для выбора</div>
+            <input type="file" accept=".pcd" style="display:none" />
+        </div>
+    </div>
+
+    <!-- Правая панель - структура папки -->
+    <div id="folder-panel">
+        <button id="select-folder-btn" style="margin-bottom: 10px; padding: 8px 12px; cursor: pointer;">Выбрать папку</button>
+        <input type="file" id="folder-input" webkitdirectory multiple style="display:none" />
+        <div id="folder-structure" style="white-space: pre-wrap; font-size: 0.95vw;">Папка не выбрана</div>
+    </div>
+</div>
+</div>
+
+<footer class="footer nocopy">
+    <div class="container">
+        <p>© 2025 Здесь могло быть ваше название.</p>
+    </div>
+</footer>
+
+<!-- Попап для выбора режима -->
+<div id="popupOverlay" class="modal__overlay"></div>
+<div id="popupWindow" class="modal__popup">
+    <button class="modal__close" onclick="closePopup()">×</button>
+    <h2 class="modal__title" id="popupTitle">Заголовок</h2>
+    <p class="modal__description" id="popupDescription">Описание или инструкция</p>
+    
+    <button class="modal__button modal__button-width" id="btnManual">Вручную</button>
+    <button class="modal__button modal__button-width" id="btnAuto">Автоматически</button>
+    
+    <a href="#" class="modal__button-link" onclick="closePopup()">Отмена</a>
+</div>
+
+<!-- Модальное окно настроек -->
+<div id="settingsOverlay" class="settings-overlay"></div>
+<div id="settingsModal" class="settings-modal">
+    <div class="settings-modal__header">
+        <h2 class="settings-modal__title">Настройки</h2>
+        <button class="settings-modal__close" id="closeSettings">×</button>
+    </div>
+    
+    <div class="settings-modal__content">
+        <div class="settings-section">
+            <div class="settings-section__title">Адрес бэкенда</div>
+            
+            <div class="settings-backend-selector__controls">
+                <select id="settingsBackendSelect" class="settings-backend-selector__select">
+                    <option value="https://api.boarslair.ru">https://api.boarslair.ru</option>
+                    <option value="http://127.0.0.1:8000">http://127.0.0.1:8000</option>
+                    <option value="custom">Другой адрес...</option>
+                </select>
+                
+                <button 
+                    id="settingsEditBackendBtn"
+                    type="button"
+                    class="settings-backend-selector__edit-btn"
+                    title="Редактировать адрес"
+                >
+                    ✏️
+                </button>
+            </div>
+            
+            <div id="settingsBackendEditContainer" class="settings-backend-selector__edit-container">
+                <input 
+                    type="text" 
+                    id="settingsBackendUrlInput"
+                    class="settings-backend-selector__input" 
+                    placeholder="Введите адрес бэкенда (например: http://192.168.1.100:8080)"
+                />
+                <div class="settings-backend-selector__buttons">
+                    <button 
+                        id="settingsSaveBackendBtn"
+                        type="button"
+                        class="settings-backend-selector__save-btn"
+                    >
+                        Сохранить
+                    </button>
+                    <button 
+                        id="settingsCancelBackendBtn"
+                        type="button"
+                        class="settings-backend-selector__cancel-btn"
+                    >
+                        Отмена
+                    </button>
+                </div>
+            </div>
+            
+            <div class="settings-section__description">
+                💡 Выберите адрес сервера для обработки облаков точек. Вы можете использовать предустановленные адреса или добавить свой собственный.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка для изображений -->
+<div id="imgModal" class="img-modal">
+    <span class="img-modal-close">×</span>
+    <img id="imgModalContent" src="" alt="Просмотр изображения">
+</div>
+
+</body>
+</html>

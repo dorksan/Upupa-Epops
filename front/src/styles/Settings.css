@@ -1,0 +1,343 @@
+/* Оверлей для модального окна настроек */
+.settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.settings-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Модальное окно настроек */
+.settings-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: var(--bg-color);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    padding: 35px 40px;
+    max-width: 550px;
+    width: 90%;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.settings-modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Заголовок */
+.settings-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.settings-modal__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ultra-dark-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-modal__title::before {
+    content: '⚙️';
+    font-size: 32px;
+}
+
+/* Кнопка закрытия */
+.settings-modal__close {
+    background: var(--color-for-buttons);
+    border: none;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+.settings-modal__close:hover {
+    background: var(--color-for-hover);
+    transform: rotate(90deg);
+}
+
+/* Контент */
+.settings-modal__content {
+    margin-bottom: 25px;
+}
+
+.settings-section {
+    margin-bottom: 25px;
+}
+
+.settings-section__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-for-buttons);
+    margin-bottom: 15px;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings-section__title::before {
+    content: '🔗';
+    font-size: 18px;
+}
+
+/* Селектор бэкенда */
+.settings-backend-selector__controls {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 15px;
+}
+
+.settings-backend-selector__select {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+    background: var(--bg-color);
+    color: var(--ultra-dark-color);
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.settings-backend-selector__select:hover {
+    border-color: var(--color-for-buttons);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.settings-backend-selector__select:focus {
+    border-color: var(--color-for-buttons);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Кнопка "Изменить" */
+.settings-backend-selector__edit-btn {
+    padding: 10px 18px;
+    border: 2px solid var(--color-for-buttons);
+    background: var(--bg-color);
+    color: var(--color-for-buttons);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-backend-selector__edit-btn:hover {
+    background: var(--color-for-buttons);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Контейнер редактирования */
+.settings-backend-selector__edit-container {
+    display: none;
+    background: linear-gradient(135deg, var(--bg-color) 0%, rgba(255, 255, 255, 0.95) 100%);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Для тёмной темы */
+[data-theme="dark"] .settings-backend-selector__edit-container {
+    background: linear-gradient(135deg, rgba(25, 25, 35, 1) 0%, rgba(18, 18, 26, 1) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Поле ввода */
+.settings-backend-selector__input {
+    width: 93%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-for-buttons);
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+    background: var(--bg-color);
+    color: var(--ultra-dark-color);
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.settings-backend-selector__input:focus {
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.settings-backend-selector__buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.settings-backend-selector__save-btn,
+.settings-backend-selector__cancel-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.settings-backend-selector__save-btn {
+    background: var(--color-for-buttons);
+    color: #fff;
+}
+
+.settings-backend-selector__save-btn:hover {
+    background: var(--color-for-hover);
+}
+
+.settings-backend-selector__cancel-btn {
+    background: var(--light-color, #e5e7eb);
+    color: var(--ultra-dark-color);
+}
+
+.settings-backend-selector__cancel-btn:hover {
+    background: var(--color-for-hover);
+    color: #fff;
+}
+
+/* Описание */
+.settings-section__description {
+    font-size: 13px;
+    color: var(--font-color-footer);
+    margin-top: 10px;
+    line-height: 1.5;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 8px;
+    border-left: 3px solid var(--color-for-buttons);
+}
+
+/* Уведомления */
+.settings-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--color-for-buttons);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    opacity: 0;
+    transform: translateX(400px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.settings-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .settings-modal {
+        width: 95%;
+        padding: 25px 20px;
+    }
+
+    .settings-modal__title {
+        font-size: 24px;
+    }
+
+    .settings-backend-selector__controls {
+        flex-direction: column;
+    }
+
+    .settings-backend-selector__edit-btn {
+        width: 100%;
+    }
+}
+
+/* Тёмная тема */
+[data-theme="dark"] .settings-modal {
+    background: var(--bg-color);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .settings-modal__header {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .settings-modal__title,
+[data-theme="dark"] .settings-section__title {
+    color: #fff !important;
+}
+
+
+[data-theme="dark"] .settings-backend-selector__select,
+[data-theme="dark"] .settings-backend-selector__input {
+    background: var(--bg-color);
+    color: #e0e0e0;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .settings-section__description {
+    background: rgba(255, 255, 255, 0.05);
+    border-left-color: var(--color-for-buttons);
+    color: #b0b0b0;
+}

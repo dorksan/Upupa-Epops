@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Редактор лидарных карт</title>
+    <script>
+      (function () {
+        const theme = localStorage.getItem("theme");
+        const html = document.documentElement;
+
+        if (theme) {
+          html.setAttribute("data-theme", theme);
+
+          document.addEventListener("DOMContentLoaded", () => {
+            const toggleSwitch = document.querySelector(
+                    '.theme-switch input[type="checkbox"]'
+            );
+            if (toggleSwitch) {
+              toggleSwitch.checked = theme === "dark";
+            }
+
+          });
+        }
+      })();
+    </script>
+
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+    <style>
+      canvas {
+        display: block;
+      }
+    </style>
+
+    <!-- Предзагрузка шрифтов -->
+    <link rel="preload" href="/fonts/Roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Roboto/Roboto-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Roboto/Roboto-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+    <link rel="preload" href="/fonts/Fact/Fact-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-BlackItalic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-NarrowMedium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/fonts/Fact/Fact-SemiExpandedMedium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  </head>
+  <body id="main">
+    <header class="header nocopy">
+      <div class="header-content">
+        <div class="logo">
+          <img src="images/logo.jpg" alt="Logo" />
+        </div>
+        <div class="title">by Wallcreepers</div>
+      </div>
+
+      <div class="header-stripes">
+        <svg
+          width="100%"
+          height="150"
+          viewBox="0 0 600 150"
+          xmlns="http://www.w3.org/2000/svg"
+          style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+          "
+        >
+          <g stroke="white" stroke-width="3">
+            <line x1="510" y1="70" x2="320" y2="0" />
+            <line x1="550" y1="70" x2="360" y2="0" />
+            <line x1="590" y1="70" x2="400" y2="0" />
+          </g>
+          <g stroke="white" stroke-width="3">
+            <line x1="630" y1="0" x2="510" y2="70" />
+            <line x1="670" y1="0" x2="550" y2="70" />
+            <line x1="710" y1="0" x2="590" y2="70" />
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <div class="main-layout" id="main-window">
+      <div id="main-container-main">
+        <div id="tools" class="tools nocopy">
+          <div class="wrap">
+            <p id="big">Инструменты</p>
+            <hr id="title-line"/>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <p class="tools-title">Кисть</p>
+              <p class="tools-title" style="margin-left: 0; margin-right: 1vw;">Сброс</p>
+            </div>
+
+
+            <div class="button-group">
+              <button class="button-tools" id="brush" title="Кисточка">
+                <img src="images/brush.png" alt="Кисточка" />
+              </button>
+
+              <div class="vertical-line"></div>
+
+              <button class="button-tools" id="cancel" title="Отменить">
+                <img src="images/cancel.png" alt="Отменить" />
+              </button>
+            </div>
+
+            <hr />
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <p class="tools-title">Область</p>
+            </div>
+
+            <div style="display: flex; align-items: center;  cursor: pointer; margin-bottom: 1vh; margin-top: -1vh;">
+              <span class="tools-title-span">Умное выделение</span>
+              <input type="checkbox" id="smart-select" checked style="margin-left: 8px;"/>
+            </div>
+
+            <div class="button-group">
+              <button class="button-tools" id="select" title="Выбрать">
+                <img src="images/select.png" alt="Выбрать" />
+              </button>
+              <button class="button-tools" id="add" title="Добавить">
+                <img src="images/add.png" alt="Добавить" />
+              </button>
+              <button class="button-tools" id="delete" title="Удалить">
+                <img src="images/delete.png" alt="Удалить" />
+              </button>
+            </div>
+
+
+            <hr />
+            <p class="tools-title">Классификация</p>
+
+            <div class="button-group">
+              <button
+                class="button-tools"
+                id="dynamic"
+                title="Динамический объект"
+              >
+                <img src="images/dynamic.png" alt="Динамический объект" />
+              </button>
+              <button
+                class="button-tools"
+                id="static"
+                title="Статический объект"
+              >
+                <img src="images/static.png" alt="Статический объект" />
+              </button>
+               <button class="button-tools" id="objects" title="Обнаруженные объекты">
+                <img src="images/objects.png" alt="Объекты" />
+              </button>
+            </div>
+
+            <hr />
+            <p class="tools-title">Орбитальная камера</p>
+
+            <label style="display: flex; align-items: center; cursor: pointer; margin-top: -1vh;">
+              <span class="tools-title-span">Вращение</span>
+              <input type="checkbox" id="toggle-rotation" checked style="margin-left: 8px;" />
+            </label>
+          </div>
+
+          <div id="subwindow-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <div id="mySubWindow"></div>
+          </div>
+        </div>
+
+        <div id="container-three-elem-main">
+          <div id="toolbar" class="toolbar nocopy">
+            <button id="toggleToolsBtn" title="Свернуть">
+              <img src="images/slide-left.png" alt="Свернуть" />
+            </button>
+
+            <button
+              class="button_return"
+              onclick="window.location.href='index.html'"
+            >
+              На главную
+            </button>
+
+            <button
+              class="button-toolbar"
+              id="undo"
+              type="button"
+              title="Отменить"
+            >
+              <img src="images/undo-arrow.png" alt="Undo" />
+            </button>
+
+            <button
+              class="button-toolbar"
+              id="redo"
+              type="button"
+              title="Вернуть"
+            >
+              <img src="images/redo-arrow.png" alt="Redo" />
+            </button>
+
+            <button
+                    class="button-toolbar"
+                    id="download"
+                    type="button"
+                    title="Скачать"
+            >
+              <img src="images/download.png" alt="Скачать" />
+            </button>
+
+            <button
+              class="button-toolbar"
+              id="keys"
+              type="button"
+              title="Настройки управления"
+            >
+              <img src="images/keys.png" alt="Настройки" />
+            </button>
+
+            <div class="theme-switch-wrapper">
+              <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round">
+                  <img class="icon sun" src="images/light-mode.png" alt="Светлая тема" />
+                  <img class="icon moon" src="images/dark-mode.png" alt="Темная тема" />
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="slider-container" class="nocopy">
+            <div class="main">
+              <input type="range" min="0" max="100" value="50" id="slider" />
+              <div id="selector">
+                <div class="selectBtn"></div>
+              </div>
+              <div id="progressBar"></div>
+            </div>
+          </div>
+
+          <div id="myTreeWindowContainer" class="myTreeWindowContainer">
+            <div id="loadingOverlay" class="loading-overlay">
+              <div class="spinner"></div>
+            </div>
+            <div id="verticalBar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-main nocopy">
+      <div class="container">
+        <p>© 2025 Здесь могло быть ваше название.</p>
+      </div>
+    </footer>
+  </body>
+</html>

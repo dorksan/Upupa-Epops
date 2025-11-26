@@ -1,0 +1,23 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Upupa Epops",
+  "outputfilename": "Upupa Epops",
+  "frontend:install": "npm install",
+  "frontend:build": "bash ../desktop/build-front.sh",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "frontend:dir": "../front",
+  "postBuildHooks": {
+    "*/*": "../../post-build.sh"
+  },
+  "author": {
+    "name": "Hog1337",
+    "email": "valera70.0@mail.ru"
+  },
+  "info": {
+    "companyName": "Wallcreepers",
+    "productName": "Upupa Epops",
+    "productVersion": "1.0.0",
+    "copyright": "Copyright © 2025"
+  }
+}

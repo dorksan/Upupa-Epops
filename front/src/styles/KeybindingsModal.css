@@ -1,0 +1,356 @@
+/* Overlay для модального окна */
+.keybindings-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 99998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.keybindings-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Модальное окно - КОМПАКТНОЕ */
+.keybindings-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: var(--bg-color);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  width: 450px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  padding: 20px 24px;
+}
+
+.keybindings-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Кнопка закрытия */
+.keybindings-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--font-color);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+.keybindings-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .keybindings-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Заголовок - КОМПАКТНЫЙ */
+.keybindings-title {
+  font-family: "Fact Semi Expanded", Arial, sans-serif;
+  font-size: clamp(12px, 1vw, 24px);
+  font-weight: 500;
+  color: var(--color-for-title);
+  margin: 0 0 6px 0;
+  padding-right: 30px;
+}
+
+.keybindings-description {
+  font-family: "Fact", Arial, sans-serif;
+  font-size: clamp(12px, 0.7vw, 24px);
+  color: var(--font-color-footer);
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+/* Контент - КОМПАКТНЫЙ */
+.keybindings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.keybindings-section {
+  border-bottom: 1px solid var(--color-for-border);
+  padding-bottom: 10px;
+}
+
+.keybindings-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.keybindings-section-title {
+  font-family: "Fact", Arial, sans-serif;
+  font-size: clamp(12px, 0.82vw, 24px);
+  font-weight: 500;
+  color: var(--color-for-title);
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Контейнер для слайдера чувствительности */
+.sensitivity-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+#mouseSensitivity {
+  flex: 1;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-for-border);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+#mouseSensitivity::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--color-for-buttons);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#mouseSensitivity::-webkit-slider-thumb:hover {
+  background: var(--color-for-hover-main);
+  transform: scale(1.2);
+}
+
+#mouseSensitivity::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--color-for-buttons);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#mouseSensitivity::-moz-range-thumb:hover {
+  background: var(--color-for-hover-main);
+  transform: scale(1.2);
+}
+
+#sensitivityValue {
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--font-color);
+  min-width: 35px;
+  text-align: right;
+}
+
+/* Сетка клавиш - КОМПАКТНАЯ */
+.keybindings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.keybindings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.keybindings-label {
+  font-family: "Fact", Arial, sans-serif;
+  font-size: clamp(12px, 0.8vw, 24px);
+  color: var(--font-color);
+}
+
+/* Кнопка клавиши - КОМПАКТНАЯ */
+.keybindings-key {
+  min-width: 70px;
+  padding: 6px 12px;
+  background: var(--bg-color);
+  border: 2px solid var(--color-for-border);
+  border-radius: 6px;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: clamp(10px, 0.63vw, 24px);
+  font-weight: 500;
+  color: var(--font-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.keybindings-key:hover {
+  background: var(--color-for-hover-main);
+  color: white;
+  border-color: var(--color-for-hover-main);
+  transform: translateY(-1px);
+}
+
+.keybindings-key.editing {
+  background: var(--color-for-focus);
+  color: white;
+  border-color: var(--color-for-focus);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Кнопки действий - КОМПАКТНЫЕ */
+.keybindings-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+
+.keybindings-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: "Fact Semi Expanded", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.keybindings-btn-primary {
+  background: var(--color-for-buttons);
+  color: white;
+}
+
+.keybindings-btn-primary:hover {
+  background: var(--color-for-hover-main);
+  transform: translateY(-1px);
+}
+
+.keybindings-btn-reset {
+  background: transparent;
+  color: var(--font-color);
+  border: 2px solid var(--color-for-border);
+}
+
+.keybindings-btn-reset:hover {
+  background: var(--color-for-hover);
+  color: white;
+  border-color: var(--color-for-hover);
+  transform: translateY(-1px);
+}
+
+/* Уведомления - КОМПАКТНЫЕ */
+.keybindings-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: "Fact", Arial, sans-serif;
+  font-size: 13px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 100000;
+  opacity: 0;
+  transform: translateX(400px);
+  transition: all 0.3s ease;
+}
+
+.keybindings-notification.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.keybindings-notification.success {
+  background: #4caf50;
+}
+
+.keybindings-notification.error {
+  background: #f44336;
+}
+
+/* Скроллбар для модального окна */
+.keybindings-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.keybindings-modal::-webkit-scrollbar-track {
+  background: var(--color-for-folder-bg);
+}
+
+.keybindings-modal::-webkit-scrollbar-thumb {
+  background: var(--color-for-border);
+  border-radius: 3px;
+}
+
+.keybindings-modal::-webkit-scrollbar-thumb:hover {
+  background: var(--color-for-hover);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .keybindings-modal {
+    width: 95%;
+    padding: 16px 20px;
+  }
+
+  .keybindings-title {
+    font-size: 16px;
+  }
+
+  .keybindings-actions {
+    flex-direction: column;
+  }
+
+  .keybindings-btn {
+    width: 100%;
+  }
+}
+
+/* Предотвращение взаимодействия с элементами под модалкой */
+.keybindings-overlay.active ~ * {
+  pointer-events: none;
+}
+
+.keybindings-modal.active {
+  pointer-events: auto;
+}

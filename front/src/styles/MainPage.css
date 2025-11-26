@@ -1,0 +1,98 @@
+#main {
+  font-family: "Roboto", Arial, sans-serif;
+
+  margin-top: 10px;
+  box-sizing: border-box;
+  margin-bottom: 1px;
+}
+
+.footer-main {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  background: var(--bg-color);
+  text-align: center;
+  font-size: 0.85vw;
+
+  font-family: "Fact", Arial, sans-serif;
+  font-weight: 300;
+  font-style: normal;
+
+  color: var(--font-color-footer);
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.footer-main::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 100px;
+  right: 100px;
+  top: 0;
+  height: 1px;
+  background: #ccc;
+  pointer-events: none;
+}
+
+#main-container-main {
+  display: flex;
+}
+
+#container-three-elem-main {
+  width: 84vw;
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.myTreeWindowContainer {
+  width: 84vw;
+  height: 80vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+#main-window {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 99vw;
+  height: 88vh;
+  margin-top: 7vh;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3;
+  border-top: 8px solid #3498db; /* цвет спиннера */
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

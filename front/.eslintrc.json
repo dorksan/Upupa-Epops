@@ -1,0 +1,33 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+  },
+  "plugins": ["@typescript-eslint"],
+  "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"],
+  "rules": {
+    // You can customize rules here if needed
+  },
+  "overrides": [
+    {
+      "files": ["*.js"],
+      "parser": "espree", // Use default ESLint parser for JS files
+      "rules": {
+        // JavaScript-specific overrides if necessary
+      }
+    },
+    {
+      "files": ["*.ts"],
+      "rules": {
+        // TypeScript-specific overrides if necessary
+      }
+    }
+  ]
+}

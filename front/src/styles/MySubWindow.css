@@ -1,0 +1,12 @@
+#mySubWindow {
+  position: absolute;
+  bottom: 2vh;
+
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 14vw;
+  height: 14vw;
+
+  box-sizing: border-box;
+}

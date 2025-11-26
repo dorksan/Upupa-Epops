@@ -1,0 +1,106 @@
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 1vh;
+    right: 1vw;
+    gap: 0.42vw;
+}
+
+.theme-switch-wrapper-start {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 8vh;
+    right: 1vw;
+    gap: 0.42vw;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 3.125vw;
+    height: 1.6vw;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    position: relative;
+    background-color: #ccc;
+    border-radius: 1.6vw;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    transition: background-color 0.4s;
+}
+
+.slider.round {
+    border-radius: 1.6vw;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 1.35vw;
+    height: 1.35vw;
+    background-color: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 0.15vw;
+    transform: translateY(-50%);
+    transition: transform 0.4s, background-color 0.4s;
+}
+
+input:checked + .slider {
+    background-color: #62a0ff;
+}
+
+.slider .icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    /*font-size: 1vw;*/
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.4s;
+
+    width: 1.3vw;
+    height: 1.3vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider .moon {
+    right: 0.17vw;
+}
+
+.slider .sun {
+    left: 0.17vw;
+}
+
+/* Управление видимостью иконок при переключении */
+input:not(:checked) + .slider .sun {
+    opacity: 1;
+}
+
+input:not(:checked) + .slider .moon {
+    opacity: 0;
+}
+
+input:checked + .slider .sun {
+    opacity: 0;
+}
+
+input:checked + .slider .moon {
+    opacity: 1;
+}
+
+input:checked + .slider:before {
+    transform: translate(calc(3.125vw - 1.35vw - 0.3vw), -50%);
+    background-color: #282C34;
+}

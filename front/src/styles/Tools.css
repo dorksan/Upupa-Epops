@@ -1,0 +1,194 @@
+.tools {
+  position: relative;
+  width: 15vw;
+  height: 88vh;
+  border-right: 1px solid #ccc;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--font-color);
+
+  /*transition: transform 0.3s ease;*/
+  transform: translateX(0); /* видно */
+  z-index: 1000;
+}
+
+.tools.hidden {
+  transform: translateX(-100%); /* полностью заезжает влево */
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.button-tools {
+  left: 2vw;
+
+  width: 5.09vh;
+  height: 5.09vh;
+
+  background-color: var(--bg-color);
+  border: 1px solid var(--color-for-border);
+  border-radius: 8px;
+
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-tools img {
+  width: 4.17vh;
+  height: 4.17vh;
+
+  pointer-events: none; /* чтобы клики попадали на кнопку, а не на изображение */
+  user-select: none;
+}
+
+#brush {
+  top: 4vh;
+}
+
+#area {
+  top: 11vh;
+}
+
+.tools.hidden + #container-three-elem-main,
+.tools.hidden + #container-three-elem-main > #toolbar,
+.tools.hidden + #container-three-elem-main > #slider-container,
+.tools.hidden + #container-three-elem-main > #myTreeWindowContainer {
+  width: 99vw;
+  box-sizing: border-box;
+}
+
+.button-group {
+  margin-left: 1vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 13vw;
+  gap: 0;
+}
+
+hr {
+  border: none;
+  margin-left: 1vw;
+  margin-top: 1vw;
+  margin-bottom: 1vh;
+  height: 2px;
+  width: 13vw;
+  background-color: #ccc;
+}
+
+#title-line {
+  margin-top: 2vw;
+}
+
+.tools-title {
+  margin-left: 1vw;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-top: 0;
+  font-size: 1vw;
+}
+
+.tools-title-span {
+  margin-left: 1vw;
+  font-weight: 400;
+  font-size: 0.9vw;
+}
+
+#big {
+  color: var(--color-for-title);
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  max-width: 13vw;
+  position: relative;
+  top: 2vh;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.5vw;
+}
+
+.wrap {
+  max-height: 75vh;
+}
+
+.vertical-line {
+  width: 2px;
+  height: 55px;
+  background-color: #ccc;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.button-tools:focus {
+  border: 3px solid var(--color-for-focus);
+}
+
+/* --- Светлая тема --- */
+#undo img {
+  content: url("/images/undo-arrow.png");
+}
+#redo img {
+  content: url("/images/redo-arrow.png");
+}
+#dynamic img {
+  content: url("/images/dynamic.png");
+}
+#select img {
+  content: url("/images/select.png");
+}
+#cancel img {
+  content: url("/images/cancel.png");
+}
+#add img {
+  content: url("/images/add.png");
+}
+#delete img {
+  content: url("/images/delete.png");
+}
+#objects img {
+  content: url("/images/objects.png");
+}
+#download img {
+  content: url("/images/download.png");
+}
+#keys img {
+  content: url("/images/keys.png");
+}
+
+/* --- Темная тема --- */
+[data-theme="dark"] #undo img {
+  content: url("/images/undo-arrow-dark-theme.png");
+}
+[data-theme="dark"] #redo img {
+  content: url("/images/redo-arrow-dark-theme.png");
+}
+[data-theme="dark"] #dynamic img {
+  content: url("/images/dynamic-dark-theme.png");
+}
+[data-theme="dark"] #select img {
+  content: url("/images/select-dark-theme.png");
+}
+[data-theme="dark"] #cancel img {
+  content: url("/images/cancel-dark-theme.png");
+}
+[data-theme="dark"] #add img {
+  content: url("/images/add-dark-theme.png");
+}
+[data-theme="dark"] #delete img {
+  content: url("/images/delete-dark-theme.png");
+}
+[data-theme="dark"] #objects img {
+  content: url("/images/objects-dark-theme.png");
+}
+[data-theme="dark"] #download img {
+  content: url("/images/download-dark-theme.png");
+}
+[data-theme="dark"] #keys img {
+  content: url("/images/keys-dark-theme.png");
+}

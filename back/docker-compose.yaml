@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  analyzer-points:
+    build: .
+    container_name: analyzer-points
+    ports:
+      - "8000:8000"
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video

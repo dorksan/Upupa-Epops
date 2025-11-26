@@ -1,0 +1,6 @@
+numpy
+open3d
+fastapi
+uvicorn
+pydantic
+python-multipart

@@ -1,0 +1,154 @@
+.toolbar {
+  width: 84vw;
+  height: 5vh;
+  position: relative;
+}
+
+.button_return {
+  position: absolute;
+  top: 1vh;
+  left: 7vw;
+  gap: 8px;
+
+  background-color: var(--color-for-buttons);
+  color: #ffffff;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+
+  font-family: 'Fact Semi Expanded', Arial, sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 1vw;
+
+  border: none;
+  cursor: pointer;
+
+  margin-bottom: 1rem;
+  width: 10vw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background-color 0.3s ease;
+}
+
+.button_return:hover {
+  background-color: var(--color-for-hover-main);
+}
+
+#toggleToolsBtn {
+  position: absolute;
+  top: 3px;
+  left: 0;
+
+  padding: 1rem 1.5rem 1rem 1rem;
+  background-color: var(--color-for-buttons);
+  color: white;
+  border: none;
+  border-top-right-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease;
+  z-index: 1001;
+}
+
+#toggleToolsBtn:hover {
+  background-color: var(--color-for-hover-main);
+}
+
+.button-toolbar {
+  position: absolute;
+  top: 1vh;
+
+  width: 3.5vh;
+  height: 3.5vh;
+
+  border: 1px solid var(--color-for-border);
+  border-radius: 8px;
+  background-color: var(--bg-color);
+
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-toolbar:hover {
+  background-color: var(--color-for-hover-buttons);
+}
+
+.button-toolbar:active {
+  transform: scale(0.95);
+}
+
+#previous {
+  left: 48vw;
+  width: 6vw;
+  display: none;
+}
+
+#current {
+  left: 55vw;
+  width: 8vw;
+  display: none;
+}
+
+#next {
+  left: 64vw;
+  width: 6vw;
+  display: none;
+}
+
+.button-toolbar img {
+  width: 2.78vh;
+  height: 2.78vh;
+
+  padding: 0;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+#undo {
+  left: 20vw;
+}
+
+#redo {
+  left: 23.5vw;
+}
+
+#download {
+  left: 28.5vw;
+  width: 3.5vh;
+  height: 3.5vh;
+  border-radius: 0.3rem;
+  border: none;
+}
+
+#download img {
+  width: 3.5vh;
+  height: 3.5vh;
+  pointer-events: none;
+  user-select: none;
+}
+
+#keys {
+  width: 6.54vh;
+  left: 32.8vw;
+  border: none;
+}
+
+#keys img{
+  height: 4.9vh;
+  width: 6.54vh;
+}
+
+#toggleToolsBtn img {
+  width: 2.31vh;
+  height: 2.31vh;
+  pointer-events: none;
+  user-select: none;
+}

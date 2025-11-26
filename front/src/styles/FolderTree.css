@@ -1,0 +1,116 @@
+#folder-panel {
+    width: 15vw;
+    border: 1px solid var(--color-for-border);
+    border-radius: 6px;
+    background-color: var(--color-for-folder-bg);
+    overflow-y: auto;
+    padding: 15px 20px;
+
+    font-family: "Fact", Arial, sans-serif;
+    font-weight: 300;
+    font-style: normal;
+
+    display: flex;
+    flex-direction: column;
+    height: 75vh;
+    box-sizing: border-box;
+    color: var(--color-for-folder-font);
+}
+
+#select-folder-btn {
+    background-color: var(--color-for-buttons);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.95vw;
+
+    font-family: 'Fact Semi Expanded', Arial, sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    outline: none;
+    appearance: none;
+    background-image: none;
+}
+
+#select-folder-btn:hover {
+    background-color: var(--color-for-hover-main);
+}
+
+#select-folder-btn:focus {
+    outline: 2px solid #4295df;
+    outline-offset: 2px;
+}
+
+#folder-structure {
+    margin-top: 15px;
+    font-size: 0.95vw;
+    color: var(--color-for-folder-font);
+    flex-grow: 1;
+    overflow-y: auto;
+    white-space: normal;
+}
+
+#folder-structure ul {
+    list-style: none;
+    padding-left: 1vw;
+    margin: 0;
+}
+
+#folder-structure li {
+    margin: 6px 0;
+    cursor: default;
+    user-select: none;
+    line-height: 1.4;
+    position: relative;
+    padding-left: 1.05vw;
+    color: var(--color-for-folder-font);
+    transition: background-color 0.2s ease;
+}
+
+#folder-structure li.folder-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding-left: 0;
+}
+
+/* Иконки папок и файлов через псевдоэлементы */
+#folder-structure li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 1.48vh;
+    height: 1.48vh;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#folder-structure li:has(ul)::before {
+    background-image: url('/images/folder.png');
+}
+
+#folder-structure li:not(:has(ul))::before {
+    background-image: url('/images/file.png');
+}
+
+/* Подсветка при наведении на файл */
+#folder-structure li[draggable="true"]:hover {
+    background-color: #e6f0fa;
+    border-radius: 4px;
+    cursor: grab;
+    color: #1e769c;
+}
+
+/* Курсор при перетаскивании */
+#folder-structure li[draggable="true"]:active {
+    cursor: grabbing;
+}

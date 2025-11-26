@@ -1,0 +1,181 @@
+@font-face {
+    font-family: 'Roboto';
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Roboto/Roboto-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto';
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Roboto/Roboto-Bold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto';
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Roboto/Roboto-Black.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fact';
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Fact/Fact-Light.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fact';
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Fact/Fact-Medium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fact';
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+    src: url('/fonts/Fact/Fact-BlackItalic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fact Narrow';
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Fact/Fact-NarrowMedium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fact Semi Expanded';
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Fact/Fact-SemiExpandedMedium.woff2') format('woff2');
+}
+
+:root {
+    --header-start: #344276;
+    --header-end: #355dbe;
+
+    --dark-color: #1d3e74;
+    --most-dark-color: #1d2533;
+    --ultra-dark-color: #121526;
+
+    --light-color: #2B6ECB;
+
+    --color-for-buttons: #315594;
+    --color-for-hover: #5A9BF6;
+    --color-for-hover-buttons: #c4e5fa;
+    --color-for-hover-main: #4a77d4;
+    --color-for-focus: #0082e1;
+
+    --color-for-border: #315594;
+    --color-for-title: #1d3e74;
+    --color-for-folder-bg: #f9f9f9;
+    --color-for-folder-font: #404040;
+
+    --bg-color: white;
+    --font-color-footer: #666;
+    --font-color: black;
+}
+
+[data-theme="dark"] {
+    --font-color-footer: #ccc;
+    --font-color: #ccc;
+    --bg-color: #282C34;
+    --color-for-border: #ccc;
+    --color-for-title: #5A9BF6;
+    --color-for-folder-bg: #282C34;
+    --color-for-folder-font: #ccc;
+    --ultra-dark-color: #5A9BF6;
+    --color-for-focus: #009ae3;
+    --color-for-hover-buttons: #2c67bf;
+}
+
+.nocopy {
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE10+ */
+    user-select: none;    /* Стандарт */
+    -webkit-touch-callout: none; /* Отключает меню по долгому нажатию на iOS */
+}
+
+body {
+    overflow-x: hidden;
+    overflow-y: hidden;
+
+    background-color: var(--bg-color);
+}
+
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 7vh;
+    background: linear-gradient(90deg, var(--header-start) 0%, var(--header-end) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    overflow: visible;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.logo img {
+    height: 5.56vh;
+    width: 5.56vh;
+
+    margin-left: 120px;
+    border-radius: 50%;
+    border: 2px solid var(--dark-color);;
+    object-fit: cover;
+    display: block;
+}
+
+.title {
+    flex: 2;
+    text-align: left;
+    margin-left: 15px;
+    font-size: 2vw;
+
+    font-family: 'Fact', Arial, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
+
+.header-stripes {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50vw;
+    height: 7vh;
+    pointer-events: none;
+    z-index: 1;
+}
